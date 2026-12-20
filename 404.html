@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="https://scavenger-cloud.scavenger-security.workers.dev/favicon.svg">
+  <title>Scavenger Security Labs — Web3 &amp; Supply-Chain Security Audits + High-Star Expired Domain Radar</title>
+  <meta name="description" content="Cloud-edge security audits for Solana SPL tokens, EVM contracts &amp; tokens, wallets, SSRF-hardened URLs, npm/PyPI supply chain, MCP servers, domain takeover DNS, and High-Star Expired Dev Domain Radar. Pro API Keys &amp; x402 Base USDC.">
+  <style>
+    :root{
+      --bg:#090d16;--panel:#111827;--panel2:#0f172a;--border:#1e293b;
+      --text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--accent2:#22d3ee;
+      --good:#10b981;--warn:#f59e0b;--bad:#ef4444;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+    .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 64px}
+    .nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+    .brand{font-weight:700;font-size:18px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+    .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(56,189,248,.14);color:var(--accent);border:1px solid rgba(56,189,248,.3)}
+    .hero{padding:34px 0 22px}
+    .hero h1{margin:0 0 12px;font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.03em}
+    .hero p{margin:0;max-width:760px;color:var(--muted);font-size:16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:22px}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px;margin-top:20px}
+    .card h2{margin:0 0 8px;font-size:19px}
+    .sub{margin:0 0 14px;color:var(--muted);font-size:14px}
+    .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+    input,select,button{font:inherit;font-size:14px;border-radius:8px;border:1px solid #334155;background:var(--panel2);color:var(--text);padding:9px 12px}
+    input,select{flex:1;min-width:190px}
+    button{cursor:pointer;font-weight:600}
+    button.primary{background:linear-gradient(135deg,#0284c7,#0ea5e9);border-color:#0284c7;color:#fff}
+    button.primary:hover{filter:brightness(1.08)}
+    button.secondary{background:#1e293b;border-color:#334155}
+    .badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+    .badge.low{background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(16,189,129,.35)}
+    .badge.mod{background:rgba(245,158,11,.16);color:#fbbf24;border:1px solid rgba(245,158,11,.35)}
+    .badge.high{background:rgba(239,68,68,.16);color:#f87171;border:1px solid rgba(239,68,68,.35)}
+    pre{background:#030712;border:1px solid var(--border);border-radius:10px;padding:14px;overflow:auto;max-height:360px;margin:10px 0 0;color:#e2e8f0}
+    table{width:100%;border-collapse:collapse;font-size:13.5px}
+    th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--border)}
+    th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+    .btn-link{display:inline-block;padding:9px 14px;border-radius:8px;font-weight:600;font-size:14px;background:#0284c7;color:#fff;margin-right:8px;margin-top:6px}
+    .btn-link.alt{background:#1e293b;color:var(--text);border:1px solid #334155}
+    .flags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+    .flag-chip{background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.35);color:#fca5a5;border-radius:6px;padding:2px 8px;font-size:12px}
+    .muted{color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <div class="brand">
+      <span>Scavenger Security Labs</span>
+      <span class="pill">v2.0.0-cloud · Edge + D1</span>
+    </div>
+    <nav class="row" style="margin:0;gap:14px;font-size:14px">
+      <a href="#scanner">Live Scanner</a>
+      <a href="#radar">Expired Domain Radar</a>
+      <a href="#pricing">Pricing &amp; API Key</a>
+      <a href="https://scavenger-cloud.scavenger-security.workers.dev/docs">API Docs</a>
+      <a href="https://scavenger-cloud.scavenger-security.workers.dev/openapi.json">OpenAPI</a>
+      <a href="https://scavenger-cloud.scavenger-security.workers.dev/.well-known/x402">x402</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Security Audits &amp; High-Star Expired Domain Radar at the Edge</h1>
+    <p>8 deterministic security scanners (Solana SPL, EVM tokens &amp; EIP-3009 hooks, wallets, SSRF-hardened URLs, npm/PyPI supply chain, MCP tool-poisoning, domain takeover DNS) plus a D1-backed High-Star Expired Domain Feed. Built for human engineers (Pro API Key) and autonomous agents (HTTP <code>x402</code> Base USDC &amp; Remote MCP).</p>
+  </section>
+
+  <section class="card" id="scanner">
+    <h2>Interactive Live Security Scanner</h2>
+    <p class="sub">Run <strong>3 free live scans/day</strong> per IP, or enter a Pro API Key (<code>sk_sora_...</code>) for unlimited scans.</p>
+    <div class="row">
+      <select id="scanSvc" aria-label="Security audit service">
+        <option value="domain-dns-check" data-placeholder="leanupjs.org">domain-dns-check ($0.01) — Takeover, DNS, RDAP &amp; TLS</option>
+        <option value="mcp-server-check" data-placeholder="https://scavenger-cloud.scavenger-security.workers.dev/mcp">mcp-server-check ($0.01) — MCP tool poisoning &amp; SSRF</option>
+        <option value="package-supply-chain-check" data-placeholder="express">package-supply-chain-check ($0.01) — npm / PyPI + OSV</option>
+        <option value="url-safety-check" data-placeholder="https://example.com">url-safety-check ($0.01) — URL SSRF, TLS &amp; injection</option>
+        <option value="wallet-risk-check" data-placeholder="0xeBa13671A2f1993Ee26a4E286Db6e491FA5c99Bc">wallet-risk-check ($0.02) — 6-chain EVM &amp; Solana wallet</option>
+        <option value="evm-hook-check" data-placeholder="0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913">evm-hook-check ($0.02) — EVM bytecode &amp; EIP-3009</option>
+        <option value="evm-token-check" data-placeholder="0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913">evm-token-check ($0.03) — 5-chain EVM token risk</option>
+        <option value="solana-rug-check" data-placeholder="So11111111111111111111111111111111111111112">solana-rug-check ($0.02) — Solana SPL rug risk</option>
+      </select>
+      <input id="scanTarget" type="text" value="leanupjs.org" placeholder="Target domain, URL, package, or 0x/Base58 address">
+    </div>
+    <div class="row">
+      <input id="scanEco" type="text" placeholder="Optional ecosystem/chain (npm, pypi, base, bsc, solana)" style="max-width:300px">
+      <input id="apiKeyIn" type="password" placeholder="Optional Pro API Key (sk_sora_...)" style="max-width:300px">
+      <button class="primary" id="btnScan" type="button">Run Live Audit</button>
+      <button class="secondary" id="btn402" type="button">Inspect HTTP 402</button>
+    </div>
+    <div id="scanSummary" style="display:none;margin:10px 0"></div>
+    <pre id="scanOut">Select a scanner above and click "Run Live Audit".</pre>
+  </section>
+
+  <section class="card" id="radar">
+    <div class="row" style="justify-content:space-between;margin-bottom:4px">
+      <div>
+        <h2 style="margin:0">High-Star Expired Dev Domain &amp; Takeover Radar</h2>
+        <p class="sub" style="margin:4px 0 0">Live D1 preview of abandoned domains referenced by popular GitHub repos, npm packages &amp; registries. Masked in free preview; unlock full unmasked domains via Pro API Key or <code>$0.05</code> x402.</p>
+      </div>
+      <button class="secondary" id="btnRefreshRadar" type="button">Refresh Radar</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr><th>Domain (Masked Preview)</th><th>Ecosystem</th><th>Source Ref</th><th>Stars / DL</th><th>TLD</th><th>RDAP Status</th><th>Vector</th></tr>
+        </thead>
+        <tbody id="radarBody">
+          <tr><td colspan="7" class="muted">Loading live radar from D1...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin-top:10px">Unmasked feed endpoint: <code>GET/POST https://scavenger-cloud.scavenger-security.workers.dev/intel/expired-domains-feed</code> (Pro API Key or $0.05 Base USDC x402).</p>
+  </section>
+
+  <section class="grid" id="pricing">
+    <div class="card" style="margin-top:0">
+      <h2>Pro Developer &amp; Radar Pass</h2>
+      <p class="sub"><strong>$15/mo</strong> unlimited alerts OR <strong>$19</strong> for a 1,000-scan pack + full unmasked Domain Radar API.</p>
+      <div>
+        <a class="btn-link" href="https://buy.stripe.com/14A00bh00djp6BpaXE2cg00" target="_blank" rel="noopener">Pay with Stripe</a>
+        <a class="btn-link alt" href="https://paypal.me/choyoworks" target="_blank" rel="noopener">Pay with PayPal</a>
+      </div>
+      <h3 style="font-size:14px;margin:16px 0 8px">Claim API Key (After Stripe / PayPal Checkout)</h3>
+      <div class="row">
+        <input id="claimEmail" type="email" placeholder="Receipt email (you@domain.com)">
+        <select id="claimRail" style="max-width:130px">
+          <option value="stripe">Stripe</option>
+          <option value="paypal">PayPal</option>
+        </select>
+      </div>
+      <div class="row">
+        <input id="claimRef" type="text" placeholder="Receipt / Transaction ID (optional)">
+        <button class="primary" id="btnClaim" type="button">Submit Key Request</button>
+      </div>
+      <div id="claimMsg" class="muted"></div>
+    </div>
+
+    <div class="card" style="margin-top:0">
+      <h2>Autonomous Agents (x402 &amp; MCP)</h2>
+      <p class="sub">Zero-signup pay-per-call ($0.01–$0.05/call) on Base USDC (<code>eip155:8453</code>) to <code>0xeBa13671A2f1993Ee26a4E286Db6e491FA5c99Bc</code>.</p>
+      <pre><code>{
+  "mcpServers": {
+    "scavenger-security-labs": {
+      "url": "https://scavenger-cloud.scavenger-security.workers.dev/mcp"
+    }
+  }
+}</code></pre>
+      <pre><code>import { wrapFetchWithPayment } from "@x402/fetch";
+const fetch402 = wrapFetchWithPayment(fetch, walletClient);
+const res = await fetch402("https://scavenger-cloud.scavenger-security.workers.dev/audit/domain-dns-check?domain=leanupjs.org");
+console.log(await res.json());</code></pre>
+    </div>
+
+    <div class="card" style="margin-top:0">
+      <h2>Free CI GitHub Action</h2>
+      <p class="sub">Audit MCP configs &amp; npm/PyPI dependencies on every pull request.</p>
+      <pre><code>name: mcp-supply-chain-audit
+on: [pull_request]
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan MCP &amp; Package Supply Chain
+        run: |
+          curl -sS -X POST "https://scavenger-cloud.scavenger-security.workers.dev/audit/package-supply-chain-check" \
+            -H "X-API-Key: ${{ secrets.SCAVENGER_API_KEY }}" \
+            -H "Content-Type: application/json" \
+            -d '{"package":"express","ecosystem":"npm"}'</code></pre>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>All Live Paid Endpoints</h2>
+    <ul><li><code>GET/POST https://scavenger-cloud.scavenger-security.workers.dev/audit/solana-rug-check</code> (<strong>$0.02</strong>) — Solana SPL Token Rug-Pull &amp; Concentration Risk Scanner</li><li><code>GET/POST https://scavenger-cloud.scavenger-security.workers.dev/audit/evm-hook-check</code> (<strong>$0.02</strong>) — EVM &amp; x402 Settlement Bytecode &amp; Hook Security Scanner</li><li><code>GET/POST https://scavenger-cloud.scavenger-security.workers.dev/audit/evm-token-check</code> (<strong>$0.03</strong>) — EVM Token Contract, Rug-Pull &amp; DEX Liquidity Risk Scanner</li><li><code>GET/POST https://scavenger-cloud.scavenger-security.workers.dev/audit/url-safety-check</code> (<strong>$0.01</strong>) — URL Safety, SSRF, TLS &amp; Prompt-Injection Security Scanner</li><li><code>GET/POST https://scavenger-cloud.scavenger-security.workers.dev/audit/wallet-risk-check</code> (<strong>$0.02</strong>) — Multi-Chain EVM &amp; Solana Wallet / Address Risk Scanner</li><li><code>GET/POST https://scavenger-cloud.scavenger-security.workers.dev/audit/package-supply-chain-check</code> (<strong>$0.01</strong>) — NPM &amp; PyPI Package Supply-Chain, Lifecycle Hook &amp; OSV Risk Scanner</li><li><code>GET/POST https://scavenger-cloud.scavenger-security.workers.dev/audit/mcp-server-check</code> (<strong>$0.01</strong>) — MCP Server Security, Tool-Poisoning &amp; SSRF/Discovery Scanner</li><li><code>GET/POST https://scavenger-cloud.scavenger-security.workers.dev/audit/domain-dns-check</code> (<strong>$0.01</strong>) — Domain Takeover, DNS Posture &amp; Expiry Risk Audit</li><li><code>GET/POST https://scavenger-cloud.scavenger-security.workers.dev/intel/expired-domains-feed</code> (<strong>$0.05</strong>) — High-Star Expired Dev Domain &amp; Takeover Radar Feed</li></ul>
+    <p class="muted">Discovery: <a href="https://scavenger-cloud.scavenger-security.workers.dev/health">/health</a> · <a href="https://scavenger-cloud.scavenger-security.workers.dev/docs">/docs</a> · <a href="https://scavenger-cloud.scavenger-security.workers.dev/example">/example</a> · <a href="https://scavenger-cloud.scavenger-security.workers.dev/openapi.json">/openapi.json</a> · <a href="https://scavenger-cloud.scavenger-security.workers.dev/.well-known/x402">/.well-known/x402</a> · <a href="https://scavenger-cloud.scavenger-security.workers.dev/.well-known/agent-card.json">/.well-known/agent-card.json</a> · <a href="https://scavenger-cloud.scavenger-security.workers.dev/terms">/terms</a> · <a href="https://scavenger-cloud.scavenger-security.workers.dev/privacy-policy">/privacy-policy</a></p>
+  </section>
+</div>
+<script>
+const API_BASE = "https://scavenger-cloud.scavenger-security.workers.dev";
+const svcEl = document.getElementById("scanSvc");
+const targetEl = document.getElementById("scanTarget");
+const ecoEl = document.getElementById("scanEco");
+const keyEl = document.getElementById("apiKeyIn");
+const outEl = document.getElementById("scanOut");
+const sumEl = document.getElementById("scanSummary");
+
+svcEl.addEventListener("change", () => {
+  const opt = svcEl.selectedOptions[0];
+  if (opt && opt.dataset.placeholder) targetEl.value = opt.dataset.placeholder;
+});
+
+function buildInputObj(svc, target, eco) {
+  if (svc === "solana-rug-check") return { mint: target };
+  if (svc === "evm-hook-check") return { contract: target, chain_id: 8453 };
+  if (svc === "evm-token-check") return { token: target, chain: eco || "base" };
+  if (svc === "url-safety-check") return { url: target };
+  if (svc === "wallet-risk-check") return eco ? { address: target, chain: eco } : { address: target };
+  if (svc === "package-supply-chain-check") return { package: target, ecosystem: eco || "npm" };
+  if (svc === "mcp-server-check") return { url: target };
+  return { domain: target };
+}
+
+function renderSummary(data) {
+  if (!data || typeof data !== "object") { sumEl.style.display = "none"; return; }
+  const score = data.risk_score ?? data.mcp_risk_score;
+  const level = data.risk_level || data.verdict || (data.x402_settlement_assessment && data.x402_settlement_assessment.verdict) || (data.ok ? "OK" : "ERROR");
+  const cls = (typeof score === "number" && score >= 60) || String(level).includes("HIGH") || String(level).includes("CRITICAL")
+    ? "high"
+    : (typeof score === "number" && score >= 25) || String(level).includes("MODERATE") || String(level).includes("ELEVATED")
+      ? "mod"
+      : "low";
+  const flags = data.risk_flags || data.red_flags || [];
+  let html = '<span class="badge ' + cls + '">Verdict: ' + String(level) + (score !== undefined ? ' · Risk Score ' + score + '/100' : '') + '</span>';
+  if (data.trial) {
+    html += ' <span class="muted">Free trial remaining today: ' + data.trial.remaining + '/' + data.trial.limit + '</span>';
+  }
+  if (Array.isArray(flags) && flags.length) {
+    html += '<div class="flags">' + flags.map(f => '<span class="flag-chip">' + String(f).replace(/</g,"&lt;") + '</span>').join('') + '</div>';
+  }
+  sumEl.innerHTML = html;
+  sumEl.style.display = "block";
+}
+
+document.getElementById("btnScan").onclick = async () => {
+  const svc = svcEl.value;
+  const input = buildInputObj(svc, targetEl.value.trim(), ecoEl.value.trim());
+  const headers = { "Content-Type": "application/json" };
+  const apiKey = keyEl.value.trim();
+  if (apiKey) headers["X-API-Key"] = apiKey;
+  outEl.textContent = "Running live scan...";
+  try {
+    const r = await fetch(API_BASE + "/api/free-scan", { method: "POST", headers, body: JSON.stringify({ service: svc, input }) });
+    const data = await r.json();
+    renderSummary(data);
+    outEl.textContent = "HTTP " + r.status + "\n\n" + JSON.stringify(data, null, 2);
+  } catch (e) {
+    outEl.textContent = "Error: " + e;
+  }
+};
+
+document.getElementById("btn402").onclick = async () => {
+  const svc = svcEl.value;
+  const input = buildInputObj(svc, targetEl.value.trim(), ecoEl.value.trim());
+  const qs = new URLSearchParams(Object.entries(input).map(([k,v]) => [k, String(v)])).toString();
+  const url = API_BASE + "/audit/" + svc + "?" + qs;
+  outEl.textContent = "Inspecting " + url + " ...";
+  try {
+    const r = await fetch(url);
+    const data = await r.json();
+    sumEl.style.display = "none";
+    outEl.textContent = "HTTP " + r.status + " " + url + "\n\n" + JSON.stringify(data, null, 2);
+  } catch (e) {
+    outEl.textContent = "Error: " + e;
+  }
+};
+
+async function loadRadar() {
+  const tbody = document.getElementById("radarBody");
+  try {
+    const r = await fetch(API_BASE + "/api/radar-preview?limit=15");
+    const data = await r.json();
+    const items = data.items || [];
+    if (!items.length) {
+      tbody.innerHTML = '<tr><td colspan="7" class="muted">No domains queued yet.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = items.map(it => {
+      const metric = it.stars > 0 ? (it.stars.toLocaleString() + " ★") : (it.monthly_downloads.toLocaleString() + " dl/mo");
+      return "<tr><td><code>" + String(it.domain).replace(/</g,"&lt;") + "</code></td><td>" +
+        String(it.source_ecosystem || "") + "</td><td><code>" + String(it.source_ref || "").replace(/</g,"&lt;") +
+        "</code></td><td>" + metric + "</td><td>." + String(it.tld || "") + "</td><td>" +
+        String(it.rdap_status || "") + "</td><td>" + String(it.takeover_vector || "") + "</td></tr>";
+    }).join("");
+  } catch (e) {
+    tbody.innerHTML = '<tr><td colspan="7" class="muted">Failed to load radar: ' + e + '</td></tr>';
+  }
+}
+document.getElementById("btnRefreshRadar").onclick = loadRadar;
+loadRadar();
+
+document.getElementById("btnClaim").onclick = async () => {
+  const msg = document.getElementById("claimMsg");
+  msg.textContent = "Submitting request...";
+  try {
+    const r = await fetch(API_BASE + "/api/claim-key-request", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        owner_email: document.getElementById("claimEmail").value.trim(),
+        payment_rail: document.getElementById("claimRail").value,
+        payment_ref: document.getElementById("claimRef").value.trim(),
+        plan: "pro_pass"
+      })
+    });
+    const d = await r.json();
+    msg.textContent = d.ok ? ("Recorded request #" + d.id + ". Key will be provisioned for " + d.owner_email + ".") : ("Error: " + (d.error || "failed"));
+  } catch (e) {
+    msg.textContent = "Error: " + e;
+  }
+};
+</script>
+</body>
+</html>
