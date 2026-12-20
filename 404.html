@@ -160,7 +160,7 @@ console.log(await res.json());</code></pre>
 
     <div class="card" style="margin-top:0">
       <h2>Free CI GitHub Action</h2>
-      <p class="sub">Audit MCP configs &amp; npm/PyPI dependencies on every pull request.</p>
+      <p class="sub">Live on <a href="https://github.com/marketplace/actions/scavenger-mcp-supply-chain-security-audit" target="_blank" rel="noopener">GitHub Marketplace</a> — audit MCP configs &amp; npm dependencies on every PR.</p>
       <pre><code>name: mcp-supply-chain-audit
 on: [pull_request]
 jobs:
@@ -168,12 +168,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Scan MCP &amp; Package Supply Chain
-        run: |
-          curl -sS -X POST "https://scavenger-cloud.scavenger-security.workers.dev/audit/package-supply-chain-check" \
-            -H "X-API-Key: ${{ secrets.SCAVENGER_API_KEY }}" \
-            -H "Content-Type: application/json" \
-            -d '{"package":"express","ecosystem":"npm"}'</code></pre>
+      - uses: scavenger-osan/mcp-supply-chain-audit-action@v1
+        with:
+          api_key: ${{ secrets.SCAVENGER_API_KEY }} # optional (Free tier built-in)</code></pre>
     </div>
   </section>
 
